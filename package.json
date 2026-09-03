@@ -1,0 +1,16 @@
+{
+  "name": "onlyfins",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Pokedex for real-world fish. Gotta catch 'em all.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "api": "npm run dev --workspace apps/api",
+    "mobile": "npm run start --workspace apps/mobile",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down"
+  }
+}

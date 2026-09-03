@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    // These three are what Prisma 7's ESM client requires:
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "target": "ES2023",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true // tsx runs TS directly; tsc is only used for type-checking
+  },
+  "include": ["src", "prisma", "prisma.config.ts"]
+}

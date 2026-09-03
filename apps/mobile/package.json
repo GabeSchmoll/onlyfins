@@ -1,0 +1,15 @@
+{
+  "name": "@onlyfins/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "description": "OnlyFins mobile app (Expo). Most dependencies are intentionally NOT listed here yet — Expo packages must match the SDK version exactly, so GETTING_STARTED.md has you run `npx expo install ...` once, which picks the correct versions for you.",
+  "scripts": {
+    "start": "expo start --tunnel",
+    "start:lan": "expo start",
+    "android": "expo start --android"
+  },
+  "dependencies": {
+    "expo": "~56.0.0"
+  }
+}

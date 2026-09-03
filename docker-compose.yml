@@ -1,0 +1,20 @@
+# Runs PostgreSQL in a Docker container so nothing is installed directly on Windows.
+# Start:  docker compose up -d      (-d = detached, runs in background)
+# Stop:   docker compose down       (data survives; it lives in the named volume below)
+# Nuke:   docker compose down -v    (-v deletes the volume = wipes the database)
+services:
+  db:
+    image: postgres:17
+    container_name: onlyfins-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: onlyfins
+      POSTGRES_PASSWORD: onlyfins_dev # fine for local dev; never reuse in production
+      POSTGRES_DB: onlyfins
+    ports:
+      - "5432:5432" # host:container — lets the API on your laptop reach the DB at localhost:5432
+    volumes:
+      - onlyfins_pgdata:/var/lib/postgresql/data
+
+volumes:
+  onlyfins_pgdata:

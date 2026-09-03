@@ -1,0 +1,9 @@
+{
+  "name": "@onlyfins/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "description": "Types and constants shared between the API and the mobile app. Both consume the TypeScript source directly (no build step needed inside a workspace)."
+}

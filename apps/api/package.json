@@ -1,0 +1,32 @@
+{
+  "name": "@onlyfins/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OnlyFins GraphQL API: Apollo Server 5 + Prisma 7 + Postgres. 'type: module' (ESM) is required by Prisma 7.",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "seed": "prisma db seed",
+    "studio": "prisma studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@apollo/server": "^5.0.0",
+    "@onlyfins/shared": "*",
+    "@prisma/adapter-pg": "^7.0.0",
+    "@prisma/client": "^7.0.0",
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.4.5",
+    "graphql": "^16.9.0",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.7",
+    "@types/node": "^22.10.0",
+    "prisma": "^7.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0"
+  }
+}

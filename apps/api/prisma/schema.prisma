@@ -1,0 +1,114 @@
+// The single source of truth for the OnlyFins data model.
+// Workflow: edit this file → `npx prisma migrate dev --name what_changed`
+// (creates + applies a SQL migration) → `npx prisma generate` (regenerates the
+// typed client into src/generated/). Prisma 7 does NOT auto-generate on migrate.
+
+generator client {
+  // "prisma-client" (not the old "prisma-client-js") = Prisma 7's Rust-free,
+  // ESM client. `output` is required in v7; the client is generated into our
+  // source tree instead of node_modules. That folder is gitignored.
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  // NOTE: no `url` here — in Prisma 7 the connection URL lives in prisma.config.ts
+}
+
+// ---------- Users & auth ----------
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String // bcrypt hash — NEVER store the raw password
+  displayName  String
+  createdAt    DateTime @default(now())
+
+  catches   Catch[]
+  gearItems GearItem[]
+  loadouts  Loadout[]
+}
+
+// ---------- The Fishdex ----------
+
+// Seeded reference data (see prisma/seed.ts) — users never create species.
+// There is deliberately NO "dex state" table: a species is "caught" for a user
+// iff they have >= 1 Catch of it. Deriving the state keeps a future "seen"
+// state (or resetting the dex) a pure code change, not a data migration.
+model Species {
+  id             String  @id @default(cuid())
+  commonName     String
+  scientificName String  @unique
+  region         String  @default("michigan") // future-proofs multi-state support
+  habitat        String // e.g. "Inland lakes, rivers"
+  description    String?
+  imageUrl       String? // full-color dex art (added later)
+
+  catches Catch[]
+
+  @@index([region])
+}
+
+// ---------- Catches ----------
+
+model Catch {
+  id        String  @id @default(cuid())
+  user      User    @relation(fields: [userId], references: [id])
+  userId    String
+  species   Species @relation(fields: [speciesId], references: [id])
+  speciesId String
+
+  photoUrl    String // photo is the one hard requirement for logging a catch
+  nickname    String? // Pokemon lets you nickname catches; so do we
+  lengthIn    Float? // inches
+  weightLb    Float? // pounds
+  bodyOfWater String? // "Lake St. Clair", "Huron River"...
+  notes       String?
+  caughtAt    DateTime @default(now())
+
+  // Gear: either a whole preset Loadout, individual GearItems, or both.
+  loadout   Loadout?   @relation(fields: [loadoutId], references: [id])
+  loadoutId String?
+  gearItems GearItem[] // implicit many-to-many
+
+  // Reserved for the future auto-capture milestone (GPS + weather APIs).
+  // Nullable now so adding the feature won't require touching existing rows.
+  latitude  Float?
+  longitude Float?
+  weather   String?
+
+  @@index([userId, speciesId]) // fast "has user X caught species Y" dex lookups
+}
+
+// ---------- Backpack (gear & loadouts) ----------
+
+enum GearType {
+  ROD
+  REEL
+  LINE
+  LURE
+}
+
+model GearItem {
+  id     String   @id @default(cuid())
+  user   User     @relation(fields: [userId], references: [id])
+  userId String
+  type   GearType
+  name   String // "St. Croix Bass X 6'10\"", "8lb fluoro", "Ned rig"
+  notes  String?
+
+  loadouts Loadout[] // implicit many-to-many
+  catches  Catch[]
+}
+
+// A named preset of gear ("Bass rig #1") the user can attach to a catch in one tap.
+model Loadout {
+  id     String @id @default(cuid())
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
+  name   String
+
+  gearItems GearItem[]
+  catches   Catch[]
+}

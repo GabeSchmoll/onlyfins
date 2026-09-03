@@ -1,0 +1,3 @@
+# Normalize line endings: files are stored with LF in git regardless of OS.
+# Prevents Windows CRLF vs Linux/Mac LF diffs polluting the repo.
+* text=auto

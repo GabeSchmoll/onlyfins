@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Env files (secrets!) — .env.example is the committed template
+.env
+.env.*
+!.env.example
+
+# Prisma generated client (regenerate with `npx prisma generate`)
+apps/api/src/generated/
+
+# Expo
+apps/mobile/.expo/
+apps/mobile/dist/
+apps/mobile/web-build/
+
+# Builds
+dist/
+build/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+
+# Personal planning docs & AI session logs.
+docs/
+summaries/

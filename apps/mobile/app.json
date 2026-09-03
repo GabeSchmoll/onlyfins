@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "OnlyFins",
+    "slug": "onlyfins",
+    "scheme": "onlyfins",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.gabes.onlyfins"
+    },
+    "android": {
+      "package": "com.gabes.onlyfins"
+    },
+    "plugins": ["expo-router", "expo-secure-store"]
+  }
+}
