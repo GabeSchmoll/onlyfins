@@ -9,7 +9,8 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
-import { gql, useMutation } from "@apollo/client";
+import { gql } from "@apollo/client";
+import { useMutation } from "@apollo/client/react"; // v4: React hooks live in /react
 import { useAuth } from "@/auth";
 
 const LOGIN = gql`

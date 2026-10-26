@@ -1,7 +1,8 @@
 // Profile tab: who's logged in + sign out. Grows into settings later.
 import React from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
-import { gql, useQuery } from "@apollo/client";
+import { gql } from "@apollo/client";
+import { useQuery } from "@apollo/client/react"; // v4: React hooks live in /react
 import { useAuth } from "@/auth";
 
 const ME = gql`

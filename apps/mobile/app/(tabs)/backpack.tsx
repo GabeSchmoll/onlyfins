@@ -3,7 +3,8 @@
 // createGearItem, createLoadout).
 import React from "react";
 import { View, Text, SectionList, StyleSheet } from "react-native";
-import { gql, useQuery } from "@apollo/client";
+import { gql } from "@apollo/client";
+import { useQuery } from "@apollo/client/react"; // v4: React hooks live in /react
 
 const BACKPACK = gql`
   query Backpack {

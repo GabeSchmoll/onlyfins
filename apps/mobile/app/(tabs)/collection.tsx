@@ -2,7 +2,8 @@
 // Next milestone makes these entries rich (photo, stats, detail screen).
 import React from "react";
 import { View, Text, FlatList, StyleSheet } from "react-native";
-import { gql, useQuery } from "@apollo/client";
+import { gql } from "@apollo/client";
+import { useQuery } from "@apollo/client/react"; // v4: React hooks live in /react
 
 const MY_CATCHES = gql`
   query MyCatches {

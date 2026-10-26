@@ -1,7 +1,7 @@
 # Dependencies
 node_modules/
 
-# Env files (secrets!) — .env.example is the committed template
+# Env files
 .env
 .env.*
 !.env.example

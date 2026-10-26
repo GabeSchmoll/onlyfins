@@ -4,7 +4,7 @@
 // auth gate: no token -> /login, token -> the tabs.
 import React, { useEffect } from "react";
 import { Stack, useRouter, useSegments } from "expo-router";
-import { ApolloProvider } from "@apollo/client";
+import { ApolloProvider } from "@apollo/client/react"; // v4: React bindings live in /react
 import { apolloClient } from "@/apollo";
 import { AuthProvider, useAuth } from "@/auth";
 
