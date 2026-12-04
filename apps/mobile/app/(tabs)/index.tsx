@@ -1,18 +1,10 @@
 import { View, Text, StyleSheet, FlatList } from "react-native";
 import { MOCK_SPECIES } from "@/mock/species";
 import { DexCell } from "@/components/DexCell";
-import { useState } from "react";
+import { router } from "expo-router";
 
 export default function FishdexScreen() {
-  const [species, setSpecies] = useState(MOCK_SPECIES);
-
-  function toggleCaught(id: string) {
-    setSpecies(
-      species.map((fish) => 
-        fish.id === id ? {...fish, caught: !fish.caught } : fish  
-      )
-    );
-  }
+  const species = MOCK_SPECIES;
 
   const caughtCount = species.filter((fish) => fish.caught).length;
   const totalCount = species.length;
@@ -26,7 +18,7 @@ export default function FishdexScreen() {
         data={species}
         keyExtractor={(fish) => fish.id}
         numColumns={3}
-        renderItem={({ item }) => <DexCell species={item} onPress={() => toggleCaught(item.id)} />}
+        renderItem={({ item }) => <DexCell species={item} onPress={() => router.push(`/species/${item.id}`)} />}
       />
     </View>
   );
